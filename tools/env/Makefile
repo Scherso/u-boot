@@ -19,7 +19,7 @@ ifeq ($(MTD_VERSION),old)
 HOST_EXTRACFLAGS += -DMTD_OLD
 endif
 
-always := fw_printenv
+always := fw_printenv fw_setenv
 hostprogs-y := fw_printenv
 
 lib-y += fw_env.o \
@@ -33,5 +33,8 @@ quiet_cmd_crosstools_strip = STRIP   $^
 
 $(obj)/.strip: $(obj)/fw_printenv
 	$(call cmd,crosstools_strip)
+
+$(obj)/fw_setenv: $(obj)/.strip
+	$(Q)cp $(obj)/fw_printenv $@
 
 always += .strip
